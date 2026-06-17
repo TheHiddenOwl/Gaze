@@ -1,0 +1,58 @@
+[package]
+name = "edr-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+edr-common  = { path = "../common" }
+
+# Async runtime
+tokio       = { version = "1",    features = ["full"] }
+
+# Windows APIs (ETW, WFP, process info)
+windows     = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_System_Diagnostics_Etw",
+  "Win32_System_Threading",
+  "Win32_Security",
+  "Win32_NetworkManagement_WindowsFilteringPlatform",
+  "Win32_Networking_WinSock",
+  "Win32_System_ProcessStatus",
+  "Win32_System_WindowsProgramming",
+  "Win32_System_LibraryLoader",
+  "Win32_System_SystemInformation",
+] }
+
+# ETW high-level wrapper (sits on top of windows-rs)
+ferrisetw   = "1.2.0"
+
+# Process SHA-256 hashing
+sha2        = "0.10"
+hex         = "0.4"
+
+# LRU cache for process enricher
+lru         = "0.12"
+
+# HTTP client for sending telemetry
+reqwest     = { version = "0.12", features = ["json"] }
+
+# Serialisation
+serde       = { version = "1",    features = ["derive"] }
+serde_json  = "1"
+uuid        = { version = "1",    features = ["v4", "serde"] }
+chrono      = { version = "0.4",  features = ["serde"] }
+
+# Config file
+toml        = "0.8"
+
+# Error handling
+anyhow      = "1"
+thiserror   = "1"
+
+# Logging
+tracing             = "0.1"
+tracing-subscriber  = { version = "0.3", features = ["env-filter"] }
+
+[build-dependencies]
+# Needed to link fwpuclnt.lib (WFP usermode library)
+# build.rs handles this explicitly

@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: edr
+      POSTGRES_PASSWORD: edr_dev_password
+      POSTGRES_DB: edr
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d   # runs on first start
+
+  receiver:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgres://edr:edr_dev_password@postgres:5432/edr
+      LISTEN_ADDR: "0.0.0.0:8080"
+      RUST_LOG: "info,edr_backend=debug"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  pg_data:

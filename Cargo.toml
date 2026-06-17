@@ -1,0 +1,3 @@
+[workspace]
+members = ["common", "agent", "backend"]
+resolver = "2"
